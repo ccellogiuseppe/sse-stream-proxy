@@ -32,6 +32,13 @@ Point a client at `http://localhost:8080/events`, then read the counters:
 curl -s http://localhost:8080/_stats
 ```
 
+## Stats payload
+
+- `streams`, `events`, `bytes` are lifetime totals since start.
+- `uptime_ms` is wall time since the recorder was created.
+- `recent` holds the last 25 finished streams with their path, status and
+  `duration_ms`.
+
 ## Caveats
 
 - One upstream connection per client; there is no fan-out or replay buffer.
